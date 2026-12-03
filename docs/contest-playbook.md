@@ -1,5 +1,9 @@
 # IRQScope Contest Playbook
 
+## Current contest status (December 3, 2026)
+
+The published 2026 submission deadline, November 30, 2026, has passed. Do not describe IRQScope as entered, eligible for a late entry, or available in the official plugin repository. A late submission is possible only if Hex-Rays confirms an exception. The current source is an IDAPython plugin targeting IDA 9.5; it has not been host-tested, released on GitHub, or indexed in the official plugin repository. A Ghidra port may provide a real no-cost ARM analysis workflow, but cannot replace the required IDA extension for this contest. The contest page says IDA Free users may participate without an active Pro license; however, IDA Free does not provide ARM disassembly or IDAPython, so it cannot host-test this project as currently implemented. See the [official contest requirements and timeline](https://hex-rays.com/plugin-contest) and [IDA Free feature comparison](https://hex-rays.com/ida-free).
+
 ## Contest strategy
 
 Hex-Rays describes plugins it likes using examples—automation, visualization/navigation/collaboration, integrations, architecture/format support, and advanced/AI techniques—but does not publish a weighted numeric scorecard. Treat those examples as a design fit, not promises about judging.
@@ -48,7 +52,7 @@ Each fixture needs an expected analysis tier, assumptions, and acceptable absten
 
 ## Submission release checklist
 
-The contest requires the plugin to be available from Hex-Rays' official plugin repository before completing the 2026 contest form. The current HCLI publication guide says the community indexer discovers public GitHub repositories with valid `ida-plugin.json` metadata and indexes their GitHub Releases automatically; the indexer runs daily. A manual request to add a repository is a fallback if it is not discovered, not the normal publication path. HCLI ZIP lint verifies archive structure and metadata but does not verify the plugin in IDA. Build and check these before release:
+The contest required the plugin to be available from Hex-Rays' official plugin repository before completing the 2026 contest form. That deadline has passed; ask Hex-Rays whether a late entry can be accepted before preparing a contest submission. For an ordinary public release, the HCLI community indexer discovers public GitHub repositories with valid `ida-plugin.json` metadata and indexes their GitHub Releases automatically. A manual request is a fallback if an otherwise valid release is not discovered. HCLI ZIP lint verifies archive structure and metadata but does not verify the plugin in IDA. The following checklist remains the release gate for a future contest or general publication:
 
 1. Confirm the public repository exists, keep the submitter-provided author metadata in the manifest, and verify the MIT license.
 2. Pin supported IDA versions to those actually exercised, including the current latest version.
@@ -56,9 +60,9 @@ The contest requires the plugin to be available from Hex-Rays' official plugin r
 4. Install it into a clean supported IDA build, analyze both fixtures, record misses and environment versions, and capture the actual UI.
 5. Create a semantic version tag and GitHub release using the validated archive; attach the HCLI-linted ZIP to the release.
 6. Check the community index data and plugin search after the daily indexing run. If the release is valid but absent, confirm it is not on the ignored-URL list, then request inclusion in the indexer's known-repositories list.
-7. Submit the contest form only after the plugin is publicly available in the official repository. Keep the release, repository, and contest links with the observed fixture results.
+7. For a future contest, submit only after the plugin is publicly available in the official repository and only within that contest's published window (or after written late-entry acceptance). Keep the release, repository, and contest links with the observed fixture results.
 
-The contest deadline is November 30, 2026; as of November 21, publication lead time makes this an unusually tight release window. A credible limited plugin is stronger than a video claiming the full roadmap is implemented.
+The 2026 contest deadline was November 30, 2026. The project can still be developed and published for community use, but contest participation now depends on an explicit exception or a future contest.
 
 ## Sources
 

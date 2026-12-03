@@ -1,12 +1,14 @@
 # IRQScope Implementation Roadmap
 
-## Contest-critical slice
+## Contest and release status
 
-The 2026 contest deadline is November 30, 2026. As of November 21, only nine calendar days remain, and Hex-Rays says plugin-repository publication generally takes about 24 hours. A realistic submission needs a deliberately bounded, installable core and a publication buffer; the full research vision in `architecture.md` cannot responsibly be claimed complete in that time.
+The published 2026 contest deadline was November 30, 2026; as of December 3, it has passed. A late entry requires explicit acceptance from Hex-Rays. The project remains an IDAPython plugin targeting IDA 9.5; no Ghidra-only port can substitute for the contest's IDA-extension requirement. Preserve this implementation as the contest-compatible branch and treat any Ghidra edition as a separate product. The full research vision in `architecture.md` remains future work.
 
 ## Current prototype limits
 
 - No IDA runtime validation has been performed.
+- No GitHub Release or official plugin-repository listing exists. The public GitHub source repository and a locally HCLI-linted project-metadata archive are not equivalent to an indexed release.
+- Contest status: the 2026 deadline has passed; submit only if Hex-Rays explicitly accepts a late entry. The contest rules allow participation without an IDA Pro license, but this ARM/IDAPython plugin still needs an authorized host with the required APIs and ARM processor module for runtime validation.
 - HCLI 0.28.0 lint passed with no recommendations for both a sample-metadata archive and a reproducibly built archive using the submitter-provided author/repository metadata. Package lint does not validate plugin behavior in IDA.
 - The manifest uses the submitter-provided author name/email and targets `https://github.com/shobhit1kapoor/irqscope`; the public repository exists and the latest hosted validation workflow passed on the current `main` commit.
 - SVD peripheral, cluster, register, field, and named enumerated-value-set `derivedFrom` resolution plus peripheral, cluster, register, and field array expansion are implemented in the local parser. CPU endianness, address units, and `nvicPrioBits` are retained for conservative byte-lane and conditional priority evidence. Validated `alternatePeripheral`, `alternateCluster`, and `alternateRegister` links are retained and shown separately from generic address aliases. Full schema validation and selection among shared-address SVD descriptions remain incomplete; address collisions are retained as aliases and surfaced as ambiguity.
@@ -76,9 +78,9 @@ The 2026 contest deadline is November 30, 2026. As of November 21, only nine cal
 - Symbolic execution or emulation as optional witness validation, never a required dependency.
 - Cross-version firmware model comparison and shared analyst annotation bundles.
 
-## Exit gates
+## Release and future-contest gates
 
-Before calling the plugin contest-ready:
+Before describing this as runtime-validated or contest-ready for a future contest (or a late 2026 entry explicitly accepted by Hex-Rays):
 
 - Install from the packaged archive in a clean IDA 9.5 environment with ARM disassembly and IDAPython (IDA Home with ARM selected, IDA Pro, or eligible IDA Classroom).
 - Confirm the plugin loads without Hex-Rays installed; verify microcode features degrade gracefully.
@@ -87,6 +89,7 @@ Before calling the plugin contest-ready:
 - [x] Build and validate the project-metadata release archive with HCLI 0.28.0; lint returns no recommendations.
 - [ ] Install the package in a clean IDA 9.5 environment with ARM disassembly and IDAPython.
 - Ensure README clearly distinguishes implemented features from roadmap items.
-- Publish the official plugin listing early enough for repository propagation, then submit the contest form before the deadline.
+- Publish a tested release and verify its official plugin listing.
+- Submit to a future contest within its published window, or submit late only after explicit acceptance from Hex-Rays.
 
-Most of the planned contest-sized source implementation is complete, including local SVD and protocol-contract workflows, CFG-based MMIO and mask recovery, interrupt setup evidence, candidate review, IDB verdict persistence, JSON export, and authored Cortex-M fixtures. The public source, passing hosted checks, and HCLI-linted project-metadata archive are ready for host review. IDA runtime validation, an official plugin listing, and contest submission remain incomplete.
+The contest-sized source implementation includes local SVD and protocol-contract workflows, CFG-based MMIO and mask recovery, interrupt setup evidence, candidate review, IDB verdict persistence, JSON export, and authored Cortex-M fixtures. The public source, passing hosted checks, and HCLI-linted project-metadata archive are ready for host review. IDA runtime validation, a GitHub release, official plugin indexing, and any contest entry remain incomplete. The 2026 deadline has passed.
